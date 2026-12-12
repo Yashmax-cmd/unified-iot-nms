@@ -1,0 +1,29 @@
+import json
+import os
+import random
+import time
+
+import paho.mqtt.publish as publish
+
+mqtt_host = os.getenv("MQTT_HOST", "localhost")
+
+while True:
+    telemetry = {
+        "device": "sensor-01",
+        "temperature_c": round(random.uniform(28, 39), 1),
+        "humidity_pct": round(random.uniform(45, 70), 1),
+        "battery_pct": round(random.uniform(15, 100), 1),
+        "status": "ONLINE",
+    }
+
+    try:
+        publish.single(
+            "iot/sensor-01/telemetry",
+            json.dumps(telemetry),
+            hostname=mqtt_host,
+        )
+        print(telemetry, flush=True)
+    except Exception as error:
+        print(f"Waiting for MQTT: {error}", flush=True)
+
+    time.sleep(5)

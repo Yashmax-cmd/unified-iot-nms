@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nms
+      POSTGRES_USER: nms
+      POSTGRES_PASSWORD: nms
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nms -d nms"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  collector:
+    build: ./collector
+    restart: on-failure
+    environment:
+      DATABASE_URL: postgresql://nms:nms@postgres:5432/nms
+      MQTT_HOST: mosquitto
+      RESTCONF_URL: http://restconf-simulator:8081/restconf/data/example-iot:gateways/gateway=gw-01/state
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  restconf-simulator:
+    build: ./restconf-simulator
+    ports:
+      - "8081:8081"
+
+  mqtt-simulator:
+    build: ./mqtt-simulator
+    environment:
+      MQTT_HOST: mosquitto
+
+  snmp-simulator:
+    build: ./snmp-simulator
+    environment:
+      COLLECTOR_URL: http://collector:8000
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+volumes:
+  postgres_data:
+  grafana_data:
+
+
