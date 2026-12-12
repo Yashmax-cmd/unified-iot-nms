@@ -86,15 +86,21 @@ unified-iot-nms/
 ### 1. Containerized Architecture (Docker Compose Stack)
 All seven services (`postgres`, `mosquitto`, `restconf-simulator`, `snmp-simulator`, `collector`, `mqtt-simulator`, and `grafana`) running together via Docker Compose:
 
-![Docker Compose Stack](docs/images/01-docker-stack.png)
+![Docker Compose Stack]
+<img width="999" height="630" alt="image" src="https://github.com/user-attachments/assets/373e7744-b31b-4f6e-9054-c1e9c8f091e0" />
+
 
 ### 2. Unified Grafana Dashboard (`Unified IoT NMS - Enhanced`)
 Real-time multi-protocol monitoring across MQTT (`sensor-01`), SNMP (`router-01`), and RESTCONF (`gateway-01`), showing 3 active reporting devices, 3 active alarms, battery discharge gauge (`42.2%`), and live CPU/environmental time-series curves:
 
-![Grafana Dashboard Overview](docs/images/02-grafana-dashboard-overview.png)
+![Grafana Dashboard Overview]
+<img width="1347" height="601" alt="image" src="https://github.com/user-attachments/assets/6ccab7d2-da68-4777-a913-3b6dbf8bac82" />
+
 
 ### 3. Latest Device Status & Alarm Lifecycle Tables
 Per-device telemetry verification and `ACTIVE` / `CLEARED` alarm lifecycle state tracking:
 
-![Grafana Status and Alarm Lifecycle Tables](docs/images/04-grafana-tables.png)
+![Grafana Status and Alarm Lifecycle Tables]
+<img width="1339" height="588" alt="image" src="https://github.com/user-attachments/assets/88d587b5-c987-4586-9547-dcc8add70c9f" />
+
   
